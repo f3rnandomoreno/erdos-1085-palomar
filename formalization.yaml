@@ -1,0 +1,73 @@
+version: "v0.4"
+project:
+  name: "Exact unit-distance counts near the cross-polytope"
+  description: >-
+    For d >= 3 and 2d <= n <= (5d-3)/2, the maximum number of unordered pairs at unit
+    distance among n real d-dimensional points is C(n,2)-4n+7d. Under 2n <= 5d-4,
+    every extremal set lies on a sphere of radius 1/sqrt(2). This resolves a finite-cardinality
+    variant of Erdős problem 1085, not the general problem.
+  authors:
+    - "Fernando Moreno Ruiz"
+  license: "MIT"
+  responsible_maintainers:
+    - "Fernando Moreno Ruiz"
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05C35"]
+sources:
+  - title: "Exact unit-distance counts near the cross-polytope"
+    authors: ["Fernando Moreno Ruiz"]
+    type: "preprint"
+    location: "https://github.com/f3rnandomoreno/erdos-1085-unit-distances-finite-band/blob/5b1e0759b69c69567188dbc48ae88612b1838ee4/paper.pdf"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: "Theorem 1, both value and narrower-band rigidity; mathematical manuscript produced with AI assistance, as disclosed in the source."
+  - title: "Erdős Problem 1085"
+    type: "web problem statement"
+    location: "https://www.erdosproblems.com/1085"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/f3rnandomoreno/erdos-1085-unit-distances-finite-band/tree/5b1e0759b69c69567188dbc48ae88612b1838ee4/lean"
+    relationship: "adapts"
+    note: "Same proof bodies, new module interfaces and Comparator declarations; original exact commit independently rebuilt."
+status:
+  scope: >-
+    Theorem 1 only is submitted to Comparator. The value holds for 3 <= d, 2d <= n,
+    2n+3 <= 5d. The rigidity theorem uses 2n+4 <= 5d. The open general problem and the
+    final conjecture of the manuscript are not resolved. Port verification is pending.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "AI-generated mathematical manuscript and formal proof; Codex review and literature checks; Lean 4 compilation; subsequent AI-assisted module port preparation."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "local machine"
+      prompting_notes: "Original AI-use disclosure in the source repository README."
+  spend_usd: "not tracked"
+  notes: "Fernando directed the work and is named manuscript author. He has not checked the mathematical proof by hand; no human peer review is claimed."
+fidelity:
+  divergences: "Value stated without subtraction in Nat, equivalent under the hypotheses; rigidity keeps its stronger range. The original Lean development uses alternative counting and linear-algebra paths discussed in its README."
+review:
+  status: "original proof independently machine-checked; staged port not yet rebuilt"
+  reviewers: ["Erdős Problem a Day (AI referee)"]
+  notes: "Review yknhcq, confirmation 25 December 2026 for original pinned commit 5b1e075; port and Comparator require a new independent run. https://erdosproblemaday.com/submission/yknhcq"
+alignment:
+  namespace: "PalomarErdos1085"
+  statements:
+    - source: "Theorem 1 (value)"
+      lean: "PalomarErdos1085.finite_band"
+      module: "Solution"
+      status: "proved in original snapshot; port pending verification"
+      note: "Subtraction-free natural-number equality."
+    - source: "Theorem 1 (sphere)"
+      lean: "PalomarErdos1085.finite_band_sphere"
+      module: "Solution"
+      status: "proved in original snapshot; port pending verification"
+      note: "Stricter upper bound required."
+acknowledgements: "Lean and Mathlib contributors; Formal Conjectures authors for definitions; Erdős Problem a Day for independent review."

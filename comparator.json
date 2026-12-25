@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarErdos1085.finite_band",
+    "PalomarErdos1085.finite_band_sphere"
+  ],
+  "definition_names": [
+    "PalomarErdos1085.unitDistNum",
+    "PalomarErdos1085.f"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

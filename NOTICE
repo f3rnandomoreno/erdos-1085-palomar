@@ -1,0 +1,2 @@
+The proof sources are adapted from the MIT-licensed code at https://github.com/f3rnandomoreno/erdos-1085-unit-distances-finite-band/tree/5b1e0759b69c69567188dbc48ae88612b1838ee4.
+The definitions unitDistNum and f in Erdos1085/Defs.lean and their copies in Challenge and Solution are taken from Formal Conjectures, copyright 2025 The Formal Conjectures Authors, Apache-2.0. See licenses/Apache-2.0.txt. The mathematical article remains separately licensed CC BY 4.0, is linked rather than copied.
